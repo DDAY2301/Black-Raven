@@ -1,3 +1,24 @@
 {
-  "events": []
+  "events": [
+    {
+      "status": "published",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-31",
+      "titleSl": "Zimski tečaj bivanja in preživetja v naravi",
+      "titleEn": "Winter wilderness living and survival course",
+      "descriptionSl": "Lokacijo sporočimo ob prijavi.",
+      "descriptionEn": "Location provided upon registration.",
+      "registrationUrl": "https://blackraven.solutions/o-nas.html?topic=Zimski%20te%C4%8Daj%20-%20Black%20Raven#contact-enquiry-form"
+    },
+    {
+      "status": "published",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-27",
+      "titleSl": "Ekspedicija v džunglo Severne Sumatre",
+      "titleEn": "North Sumatra jungle expedition",
+      "descriptionSl": "Severna Sumatra. Sedem dni trekinga po džungli z možnostjo opazovanja orangutanov in drugih primatov, nato sedem dni počitka v butičnem mikrohotelu Villa Happy Monkey. Program vključuje še pohod na Sibuatan ter obisk jezera Toba in otoka Samosir.",
+      "descriptionEn": "North Sumatra. Seven days of jungle trekking with opportunities to see orangutans and other primates, followed by seven days of rest at the Villa Happy Monkey boutique hotel. The itinerary also includes a hike on Mount Sibuatan and visits to Lake Toba and Samosir Island.",
+      "registrationUrl": "https://blackraven.solutions/o-nas.html?topic=Sumatra%20-%20Villa%20Happy%20Monkey#contact-enquiry-form"
+    }
+  ]
 }
