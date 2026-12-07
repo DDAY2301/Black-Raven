@@ -24,6 +24,7 @@ jobs:
           node --check worker/src/index.js
           node --check worker/src/smtp.js
           node --test worker/test/*.test.mjs
+          node --test contact-gateway/test/*.test.mjs
       - name: Verify Cloudflare Worker bundle
         working-directory: worker
         run: |

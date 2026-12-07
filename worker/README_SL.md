@@ -51,3 +51,7 @@ Ko Cloudflare Builds pokaže Git repository `DDAY2301/Black-Raven`, produkcijsko
 - `worker/wrangler.jsonc`: ime, domena workers.dev, rate limits, dovoljeni izvori, ohranjanje skrivnosti.
 - `worker/test/smtp.test.mjs`: simulirani SMTP testi.
 - `.github/workflows/cloudflare-worker-check.yml`: avtomatski preverjeni build brez pošiljanja prave pošte.
+
+## Prehod na naslov Black Raven
+
+Za javni URL obrazca je namenjen API na lastni poddomeni. Glej [postopek prehoda](../contact-gateway/README.md).

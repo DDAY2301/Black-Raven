@@ -84,7 +84,7 @@
             }
             if (await page.locator('.contact-form-jump, .contact-email-alternative').count()) issues.push(tag + ': duplicate contact CTAs remain');
             const endPoint = await contact.getAttribute('data-endpoint');
-            if (endPoint !== 'https://blackraven-contact.dan-grmusa.workers.dev/contact') issues.push(tag + ': wrong first-party endpoint');
+            if (endPoint !== 'https://kontakt-api.blackraven.solutions/contact') issues.push(tag + ': wrong first-party endpoint');
             if (await contact.getAttribute('action') !== null) issues.push(tag + ': old external form action still present');
             // The button is disabled when no SMTP endpoint is ready; it may become
             // enabled when the owner's Worker has successfully authenticated.
@@ -131,13 +131,13 @@
     }
     // Browser integration mocks: these never transmit any real email.
     const context = await browser.newContext({ viewport: { width: 900, height: 800 } });
-    const workerOrigin = 'https://blackraven-contact.dan-grmusa.workers.dev';
+    const workerOrigin = 'https://kontakt-api.blackraven.solutions';
     const workerEndpoint = workerOrigin + '/contact';
     const fakeCors = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
     const page = await context.newPage();
     let accepted = 0;
     let staleRequests = 0;
-    await page.route('https://api.blackraven.solutions/**', async route => {
+    await page.route(/^https:\/\/[^/]+\.workers\.dev\//, async route => {
       staleRequests++;
       await route.abort();
     });

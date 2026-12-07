@@ -1,0 +1,8 @@
+{
+  "name": "blackraven-contact-api",
+  "compatibility_date": "2026-11-08",
+  "pages_build_output_dir": "./static",
+  "services": [
+    { "binding": "CONTACT_WORKER", "service": "blackraven-contact" }
+  ]
+}
