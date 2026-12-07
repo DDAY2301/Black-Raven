@@ -1,6 +1,7 @@
 name: Black Raven public contact API readiness
 on:
   push:
+    branches: ["main"]
     paths:
       - ".github/workflows/contact-api-readiness.yml"
   workflow_dispatch:
@@ -15,7 +16,7 @@ jobs:
         shell: bash
         run: |
           node <<'NODE'
-          const base = 'https://blackraven-contact.dan-grmusa.workers.dev';
+          const base = 'https://kontakt-api.blackraven.solutions';
           const headers = { Origin: 'https://blackraven.solutions', Accept: 'application/json' };
           async function check(path) {
             try {
@@ -34,15 +35,14 @@ jobs:
               return { status: 0, body: '' };
             }
           }
-          const root = await check('/');
           const health = await check('/health');
-          if (health.status !== 200 || !health.body.includes('"status":"up"') || root.status !== 200) {
-            console.error('Worker route/code is not available. Check Cloudflare production Deployments and Worker URL.');
+          if (health.status !== 200 || !health.body.includes('"status":"up"')) {
+            console.error('The branded API is not reachable. Check the Pages custom domain and CONTACT_WORKER service binding.');
             process.exitCode = 1;
           } else {
             const ready = await check('/ready');
             if (ready.status !== 200 || !ready.body.includes('"ready":true')) {
-              console.error('Worker responds but GoDaddy SMTP authentication is NOT ready. Check Cloudflare Logs and Secrets.');
+              console.error('Worker responds but SMTP is not ready. Check SMTP readiness in the bound Worker logs.');
               process.exitCode = 1;
             }
           }

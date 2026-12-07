@@ -34,9 +34,9 @@
   // One verified first-party Worker endpoint. No stale API or guessed fallback hosts.
   // Cloudflare's first SMTP TLS handshake can take more than 3.5 seconds.
   const endpoint = (form.dataset.endpoint || '').trim();
-  const expectedEndpoint = 'https://blackraven-contact.dan-grmusa.workers.dev/contact';
+  const expectedEndpoint = 'https://kontakt-api.blackraven.solutions/contact';
   const configured = endpoint === expectedEndpoint;
-  const readyUrl = 'https://blackraven-contact.dan-grmusa.workers.dev/ready';
+  const readyUrl = 'https://kontakt-api.blackraven.solutions/ready';
   let available = false;
   let checking = null;
   submitButton.disabled = true;
