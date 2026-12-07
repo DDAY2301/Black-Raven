@@ -9,10 +9,12 @@
   const prev = root.querySelector('[data-calendar-prev]');
   const next = root.querySelector('[data-calendar-next]');
   const reset = root.querySelector('[data-calendar-today]');
+  const nextSummary = root.querySelector('[data-calendar-next-summary]');
   let events = [];
   let selectedDate = '';
   const now = new Date();
   let cursor = new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1));
+  let initialCursorSet = false;
 
   const lang = () => document.documentElement.lang === 'en' ? 'en' : 'sl';
   const t = (sl, en) => lang() === 'en' ? en : sl;
@@ -101,6 +103,43 @@
       ? t('Prikazani so potrjeni in objavljeni termini.', 'Only confirmed, published dates are shown.')
       : t('Za izbrano obdobje še ni potrjenih objavljenih terminov. Piši nam za informacije o naslednjih izvedbah.',
           'No confirmed dates have been published for this period. Contact us about upcoming courses.');
+
+    // Next confirmed event summary
+    console.log('[calendar] render nextSummary exists:', !!nextSummary, 'events:', events.length);
+    if (nextSummary) {
+      const sorted = [...events].sort((a, b) => a.startDate.localeCompare(b.startDate));
+      const today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+      console.log('[calendar] today:', today, 'sorted:', sorted.map(e => e.startDate));
+      const upcoming = sorted.find(e => (e.endDate || e.startDate) >= today);
+      console.log('[calendar] upcoming:', upcoming ? upcoming.startDate : 'none');
+      if (upcoming) {
+        const title = lang() === 'en' ? (upcoming.titleEn || upcoming.titleSl) : upcoming.titleSl;
+        const start = upcoming.startDate;
+        const end = upcoming.endDate || upcoming.startDate;
+        const dateStr = start === end ? start : start + ' – ' + end;
+        const txt = t(
+          'Naslednji potrjeni termin: ' + title + ', ' + dateStr,
+          'Next confirmed: ' + title + ', ' + dateStr
+        );
+        console.log('[calendar] setting text:', txt, 'title:', title);
+        console.log('[calendar] nextSummary before:', nextSummary.textContent);
+        console.log('[calendar] nextSummary is HTMLElement:', nextSummary instanceof HTMLElement);
+        console.log('[calendar] nextSummary innerHTML before:', nextSummary.innerHTML);
+        try {
+          console.log('[calendar] about to set innerHTML');
+          nextSummary.innerHTML = txt;
+          console.log('[calendar] SUCCESS: innerHTML set');
+          console.log('[calendar] after innerHTML, textContent:', nextSummary.textContent);
+        } catch (err) {
+          console.error('[calendar] ERROR setting innerHTML:', String(err));
+        }
+        nextSummary.hidden = false;
+      } else {
+        nextSummary.textContent = '';
+        nextSummary.hidden = true;
+      }
+    }
+    console.log('[calendar] render complete');
   }
 
   prev.addEventListener('click', () => {
@@ -121,14 +160,31 @@
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   render();
 
+  function findInitialCursor() {
+    const sorted = [...events].sort((a, b) => a.startDate.localeCompare(b.startDate));
+    const today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+    const upcoming = sorted.find(e => (e.endDate || e.startDate) >= today);
+    if (upcoming) {
+      const [y, m] = upcoming.startDate.split('-').slice(0, 2).map(Number);
+      return new Date(Date.UTC(y, m - 1, 1));
+    }
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1));
+  }
+
   async function load() {
     let data = { events: [] };
     try {
       const response = await fetch('assets/data/events.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('Calendar data unavailable');
       data = await response.json();
-    } catch (_) { /* Display honest empty state when static data is unavailable. */ }
+      console.log('[calendar] events.json loaded:', JSON.stringify(data));
+    } catch (err) { console.error('[calendar] fetch error:', err); }
     events = clean(data);
+    console.log('[calendar] cleaned events:', JSON.stringify(events));
+    if (!initialCursorSet) {
+      cursor = findInitialCursor();
+      initialCursorSet = true;
+    }
     render();
   }
   load();
